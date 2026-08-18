@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TranslatePro Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🌐 TranslatePro</h2>
+
+        <nav>
+            <a class="active">🏠 Dashboard</a>
+            <a>🌐 Translator</a>
+            <a>🕘 History</a>
+            <a>⚙️ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Translation Tool</p>
+            <small>Powered by JavaScript</small>
+        </div>
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Language Translator</h1>
+                <p>Translate your text quickly and easily.</p>
+            </div>
+
+            <div class="profile">
+                👤 <span>Sai</span>
+            </div>
+        </header>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="icon">🌐</div>
+                <div>
+                    <h3>12+</h3>
+                    <p>Languages</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">📝</div>
+                <div>
+                    <h3>128</h3>
+                    <p>Translations</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon">⚡</div>
+                <div>
+                    <h3>Fast</h3>
+                    <p>Translation</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- Translator Card -->
+        <section class="translator-card">
+
+            <div class="card-title">
+                <div>
+                    <h2>Translate Text</h2>
+                    <p>Enter your text and choose the languages.</p>
+                </div>
+            </div>
+
+
+            <div class="language-row">
+
+                <div class="language-box">
+                    <label>From</label>
+
+                    <select id="source">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="te">Telugu</option>
+                    </select>
+                </div>
+
+
+                <button class="swap-btn" onclick="swapLanguages()">
+                    ⇄
+                </button>
+
+
+                <div class="language-box">
+                    <label>To</label>
+
+                    <select id="target">
+                        <option value="hi">Hindi</option>
+                        <option value="en">English</option>
+                        <option value="te">Telugu</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Input and Output -->
+            <div class="translation-area">
+
+                <div class="text-card">
+                    <div class="text-header">
+                        <span>Input Text</span>
+                        <span id="charCount">0 characters</span>
+                    </div>
+
+                    <textarea
+                        id="text"
+                        placeholder="Type or paste your text here..."
+                    ></textarea>
+                </div>
+
+
+                <div class="text-card output-card">
+                    <div class="text-header">
+                        <span>Translation</span>
+
+                        <button class="copy-btn" onclick="copyTranslation()">
+                            📋 Copy
+                        </button>
+                    </div>
+
+                    <div id="result" class="result">
+                        Your translation will appear here...
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- Translate Button -->
+            <button class="translate-btn" onclick="translateText()">
+                🌐 Translate
+            </button>
+
+        </section>
+
+
+        <!-- Recent Translations -->
+        <section class="history-card">
+
+            <div class="history-header">
+                <div>
+                    <h2>Recent Translations</h2>
+                    <p>Your latest translation activity.</p>
+                </div>
+            </div>
+
+            <div class="history-item">
+                <span>English → Hindi</span>
+                <strong>Hello → नमस्ते</strong>
+            </div>
+
+            <div class="history-item">
+                <span>English → Telugu</span>
+                <strong>Hello → హలో</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Your existing JavaScript -->
+<script src="../js/translator.js"></script>
+
+
+<script>
+
+    // Character counter
+    const textBox = document.getElementById("text");
+
+    textBox.addEventListener("input", function () {
+        document.getElementById("charCount").innerText =
+            this.value.length + " characters";
+    });
+
+
+    // Swap languages
+    function swapLanguages() {
+
+        const source = document.getElementById("source");
+        const target = document.getElementById("target");
+
+        const temp = source.value;
+
+        source.value = target.value;
+        target.value = temp;
+    }
+
+
+    // Copy translation
+    function copyTranslation() {
+
+        const result = document.getElementById("result").innerText;
+
+        if (
+            result &&
+            result !== "Your translation will appear here..."
+        ) {
+            navigator.clipboard.writeText(result);
+
+            alert("Translation copied!");
+        }
+    }
+
+</script>
+
+</body>
+</html>
